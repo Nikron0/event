@@ -231,6 +231,100 @@ html[data-motion=view]::view-transition-new(root){animation:swap-in .28s cubic-b
  .table td:last-child .icon-btn{padding-left:0}.table tfoot tr{border:0}
 }
 @media(max-width:340px){.top .btn{font-size:.73rem}.stat strong{font-size:.81rem}.feature-actions .btn{font-size:.77rem}.time-quick .btn{font-size:.78rem}}
+
+/* On phones the current action comes before the dashboard summary. */
+@media(max-width:700px){
+ body{background:var(--paper)}
+ .wrap{width:min(100% - 32px,544px)}
+ .top .wrap{min-height:60px}
+ .brand .word{width:min(39vw,174px)}
+ .layout{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:0}
+ .project-content{display:contents}
+ .layout .project{order:0;padding:16px 0 14px;border:0;background:transparent}
+ .layout .project h1{font-size:clamp(1.62rem,6.1vw,2.1rem);letter-spacing:-.04em}
+ .layout .project .meta{font-size:.875rem;margin-top:5px}
+ .layout .stats{display:none}
+ .layout .rail{order:1;position:sticky;top:0;z-index:2;margin:0;padding:0;border:0;border-bottom:1px solid var(--edge);background:var(--paper)}
+ .nav{grid-template-columns:repeat(3,max-content);gap:clamp(12px,4.2vw,24px)}
+ .nav button{line-height:1.2;font-size:.875rem;padding:9px 0;min-height:44px}
+ .nav button[aria-selected=true]{font-weight:700}
+ .layout .canvas{order:2;display:grid;grid-template-columns:1fr;margin-top:14px;gap:17px}
+ .layout .panel,.layout .box{border:0}
+ .layout .panel-head{padding:0 0 11px;gap:8px;align-items:center}
+ .layout .panel-head h2{font-size:1.13rem}
+ .layout .panel-head .btn{min-height:44px;padding-inline:10px;font-size:.82rem}
+ .layout .panel-body{padding:0}
+ #main-panel[data-section=tasks]{display:grid;grid-template-columns:minmax(0,1fr)}
+ #main-panel[data-section=tasks]>.panel-body{display:contents}
+ #main-panel[data-section=tasks]>.panel-head{grid-row:2;margin-top:20px}
+ #main-panel[data-section=tasks] .feature{grid-row:1}
+ .layout .feature{padding:14px;border:1px solid #ebc8b7;border-left:3px solid var(--orange)}
+ .layout .feature-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+ .layout .feature h3{font-size:1.13rem}
+ .layout .feature p{font-size:.82rem;margin-top:3px}
+ .layout .feature .times{display:flex;flex-direction:column;gap:0;align-items:flex-end;margin-left:0}
+ .layout .feature .times strong{font-size:1.32rem;line-height:1.15;order:-1}
+ .layout .feature .times s{font-size:.78rem}
+ .layout .feature .flag{margin-top:11px}
+ .feature-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:13px}
+ .feature-actions .btn{min-height:44px;padding-inline:9px;font-size:.81rem}
+ .feature-actions .open-brief{order:-1;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+ .feature-actions .open-brief:hover{background:#48374f}
+ .feature-actions .edit-brief{background:transparent}
+ .layout .tabs-small{margin:4px 0 0;gap:5px}
+ .layout .pill{min-height:40px;padding-inline:10px;font-size:.83rem}
+ .layout .task-row{padding:11px 0;gap:9px}
+ .layout .task-row label{min-height:40px;line-height:1.3}
+ .layout .task-row strong{font-size:.94rem}
+ .layout .task-row .tiny{display:block;margin-top:4px}
+ .layout .icon-btn{min-height:44px;padding-left:8px}
+ .layout .aside{gap:15px}
+ .layout .box{padding:12px 0 0;border-top:1px solid var(--edge)}
+ .layout .box-head{margin-bottom:5px}
+ .layout .box-head h2{font-size:1rem}
+ .layout .timeline li{font-size:.9rem;min-height:44px}
+ .guest{margin-top:0}
+ .guest .guest-heading{padding:18px 0 12px;border:0;background:none}
+ .guest .guest-heading h1{font-size:clamp(1.85rem,7.3vw,2.45rem);letter-spacing:-.04em}
+ .guest .guest-heading .meta{margin-top:5px;font-size:.875rem}
+ .guest-card{margin-top:4px;border:0;background:transparent}
+ .guest .featured{padding:13px 15px;border-left:3px solid var(--orange);margin-bottom:2px}
+ .guest .featured h2{font-size:.95rem;letter-spacing:0}
+ .guest .times{align-items:baseline;gap:12px;margin:6px 0 1px}
+ .guest .times strong{font-size:2.7rem;order:-1;line-height:1}
+ .guest .times s{font-size:.95rem}
+ .guest-details{padding:0}
+ .guest-details:last-child{padding-bottom:0}
+ .guest-details div{padding:11px 0}
+ .guest-details dt{font-size:.84rem}
+ .guest-details dd{font-size:.98rem}
+ .guest-actions{padding:6px 0 0}
+ .guest-actions .btn{min-height:49px;font-size:.96rem}
+ .footer{align-items:flex-start;font-size:.76rem;line-height:1.35;gap:12px;margin-top:16px}
+ .footer .jump{flex:none;padding:0 0 8px;font-size:.76rem}
+ dialog{width:min(470px,calc(100% - 24px));padding:16px}
+ dialog input,dialog textarea,.time-inputs select{font-size:16px}
+ .sk-manager{display:flex;flex-direction:column;gap:0}
+ .sk-content{display:contents}
+ .sk-manager .sk-project{order:0;min-height:104px;padding:12px 0;border:0}
+ .sk-manager .sk-stats,.sk-manager .sk-project>.sk-bar:first-child{display:none}
+ .sk-manager .sk-title{height:30px}
+ .sk-manager .sk-rail{order:1;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--edge)}
+ .sk-manager .sk-grid{order:2;margin-top:12px}
+ .sk-manager .sk-tall{padding:0;border:0}
+ .sk-manager .sk-feature{margin-top:0;min-height:143px}
+ .sk-manager .sk-tall>.sk-bar:first-child{display:none}
+ .sk-photo .sk-project{min-height:102px;padding:12px 0;border:0}
+ .sk-photo .sk-project>.sk-bar:first-child{display:none}
+ .sk-photo .sk-guest-card{margin-top:4px;padding:0;border:0}
+ .sk-photo .sk-feature{margin-top:0;min-height:97px}
+}
+@media(max-width:360px){
+ .wrap{width:calc(100% - 28px)}
+ .feature-actions .btn{padding-inline:7px}
+ .footer{gap:8px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
@@ -271,12 +365,12 @@ const bootFallback = window.setTimeout(revealPage, 750);
     <button id="nav-budget" role="tab" aria-controls="workspace" aria-selected="false" tabindex="-1" data-tab="budget">Смета</button>
     <button id="nav-agenda" role="tab" aria-controls="workspace" aria-selected="false" tabindex="-1" data-tab="agenda">Сценарий</button>
   </div></aside>
-  <div>
+  <div class="project-content">
     <header class="project"><h1>Презентация бренда</h1><p class="meta">15 декабря · 18:00 · Москва</p><div class="stats" id="stats"></div></header>
     <div class="canvas" id="workspace" role="tabpanel" aria-labelledby="nav-tasks"><section class="panel" id="main-panel"></section><aside class="aside" aria-label="Сводка"><section id="summary" class="box"></section><section id="journal" class="box"></section></aside></div>
   </div>
 </section>
-<section class="guest" id="guest" hidden><header class="project"><h1>ТЗ фотографа</h1><p class="meta">Презентация бренда · 15 декабря · Москва</p></header><section class="guest-card" id="guest-card" aria-label="Договорённость о съёмке"></section></section>
+<section class="guest" id="guest" hidden><header class="project guest-heading"><h1>ТЗ фотографа</h1><p class="meta">Презентация бренда · 15 декабря · Москва</p></header><section class="guest-card" id="guest-card" aria-label="Договорённость о съёмке"></section></section>
 <p id="announcement" class="sr" role="status" aria-live="polite"></p>
 </main>
 <footer class="wrap footer"><span>Учебное демо · изменения сохраняются в этом браузере</span><button type="button" id="reset" class="jump">Сбросить демо</button></footer>
@@ -361,7 +455,7 @@ function tasksPanel() {
  const items=data.tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));
  const tabs=[['all','Все'],['open','В работе'],['done','Готово']].map(([key,title])=>'<button type="button" class="pill" data-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+title+'</button>').join('');
  const rows=items.map(t=>'<li class="task-row"><label class="'+(t.done?'done':'')+'"><input type="checkbox" data-task="'+e(t.id)+'"'+(t.done?' checked':'')+'><span><strong>'+e(t.title)+'</strong><span class="tiny">'+e([t.owner,t.due].filter(Boolean).join(' · '))+'</span></span></label><button class="icon-btn" type="button" data-action="task" data-id="'+e(t.id)+'" aria-label="Изменить задачу: '+e(t.title)+'">Изменить</button></li>').join('');
- return panel('Задачи команды',button('Добавить задачу','task','primary'),'<article class="feature"><div class="feature-head"><div><h3>Фотосъёмка</h3><p>'+e(data.photo.location)+'</p></div>'+times()+'</div>'+flag()+'<div class="feature-actions">'+button('Изменить ТЗ','photo-edit')+button('Открыть ТЗ фотографа','guest')+'</div></article><div class="tabs-small" aria-label="Фильтр задач">'+tabs+'</div>'+(rows?'<ul class="task-list">'+rows+'</ul>':empty('В этом списке пока нет задач')));
+ return panel('Задачи команды',button('Добавить задачу','task','primary'),'<article class="feature"><div class="feature-head"><div><h3>Фотосъёмка</h3><p>'+e(data.photo.location)+'</p></div>'+times()+'</div>'+flag()+'<div class="feature-actions">'+button('Изменить ТЗ','photo-edit','edit-brief')+button('Открыть ТЗ фотографа','guest','open-brief')+'</div></article><div class="tabs-small" aria-label="Фильтр задач">'+tabs+'</div>'+(rows?'<ul class="task-list">'+rows+'</ul>':empty('В этом списке пока нет задач')));
 }
 function budgetPanel() {
  const totals=sums();
@@ -392,6 +486,7 @@ function render() {
   ['Оплачено',cash.format(total.paid),'из '+cash.format(total.plan)],
   ['Фотограф',data.photo.time,data.photo.confirmed?'Подтвердил':'Ждём ответ']
  ].map(([label,value,note])=>'<div class="stat"><span>'+label+'</span><strong>'+e(value)+'</strong>'+(note?'<span class="stat-note">'+e(note)+'</span>':'')+'</div>').join(''));
+ $('#main-panel').dataset.section=tab;
  fill('#main-panel',{tasks:tasksPanel,budget:budgetPanel,agenda:agendaPanel}[tab]());
  if(tab==='agenda'){
   const ratio=total.plan?Math.min(100,total.paid/total.plan*100):0;
