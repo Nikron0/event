@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" class="boot">
+<html lang="ru">
 <head>
 <!-- Embedded typeface: Manrope
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -109,7 +109,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 body{margin:0;color:var(--ink);background:var(--sand)}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 h1,h2,h3,p{margin:0}.wrap{width:min(1360px,calc(100% - 80px));margin-inline:auto}
 .top{background:var(--paper);border-bottom:1px solid var(--edge)}.top .wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;gap:9px;align-items:center;min-width:0}.brand .seal{width:37px;height:34px;object-fit:contain;flex:none}.brand .word{width:198px;height:auto;min-width:0;display:block}
+.brand{display:flex;gap:9px;align-items:center;min-width:0;text-decoration:none;padding:7px 0}.brand:focus-visible{outline-offset:3px}.brand .seal{width:37px;height:34px;object-fit:contain;flex:none}.brand .word{width:198px;height:auto;min-width:0;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font-weight:700;font-size:.88rem;text-decoration:none;line-height:1.35;text-align:center}
 .btn:hover{background:#f4ede7}.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn.primary:hover{background:#48374f}.btn.orange{background:var(--orange);border-color:var(--orange)}.btn.orange:hover{background:#ff714d}
 .layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;margin-top:24px;align-items:start}
@@ -122,7 +122,7 @@ h1,h2,h3,p{margin:0}.wrap{width:min(1360px,calc(100% - 80px));margin-inline:auto
 .kicker{color:var(--accent);font-weight:700;font-size:.84rem;margin-bottom:8px}.project h1,.guest h1{font-size:clamp(2rem,4.35vw,4.3rem);line-height:1.02;letter-spacing:-.05em}
 .meta{color:var(--muted);margin:10px 0 0;font-size:.93rem}
 .stats{margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--edge);padding-top:15px}
-.stat{padding:0 12px;min-width:0;border-left:1px solid var(--edge)}.stat:first-child{padding-left:0;border:0}.stat span{color:var(--muted);font-size:.8rem;display:block}.stat strong{font-size:clamp(.95rem,2vw,1.35rem);font-variant-numeric:tabular-nums;display:block;margin-top:2px;overflow-wrap:anywhere}
+.stat{padding:0 12px;min-width:0;border-left:1px solid var(--edge)}.stat:first-child{padding-left:0;border:0}.stat span{color:var(--muted);font-size:.8rem;display:block}.stat .stat-note{font-size:.76rem;margin-top:3px}.stat strong{font-size:clamp(.95rem,2vw,1.35rem);font-variant-numeric:tabular-nums;display:block;margin-top:2px;overflow-wrap:anywhere}
 .canvas{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:14px;margin-top:15px;align-items:start}
 .panel,.box{background:var(--paper);border:1px solid var(--edge);min-width:0}.panel-head,.box-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .panel-head{padding:16px 17px;border-bottom:1px solid var(--edge)}.panel-head h2,.box h2{font-size:1.12rem;line-height:1.28;letter-spacing:-.018em}.panel-body{padding:15px 17px}
@@ -146,26 +146,117 @@ h1,h2,h3,p{margin:0}.wrap{width:min(1360px,calc(100% - 80px));margin-inline:auto
 .footer{margin:22px auto 10px;padding:8px 0 0;border-top:1px solid var(--edge);min-height:45px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.8rem}
 dialog{background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:21px;width:min(470px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto}dialog::backdrop{background:#251a2c77}dialog h2{font-size:1.3rem;margin-bottom:13px}dialog label{display:grid;gap:4px;margin-bottom:10px;font-size:.86rem}dialog input,dialog textarea{width:100%;min-height:43px;padding:7px 9px;border:1px solid var(--edge);background:var(--paper);color:var(--ink)}dialog textarea{min-height:78px;resize:vertical}.dialog-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skeleton{display:none}.loading .skeleton{display:grid}.loading .app-content{visibility:hidden}.loading .footer{visibility:hidden}.skeleton{position:absolute;inset:96px 0 auto;grid-template-columns:212px minmax(0,1fr);gap:22px;z-index:1}.sk-rail,.sk-card{border:1px solid var(--edge);background:var(--paper);padding:20px}.sk-rail{min-height:204px}.sk-content{display:grid;gap:13px}.sk-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}.sk-bar{height:12px;background:#eee7e2;margin:11px 0;transform-origin:left;animation:pulse 1.15s ease-in-out infinite alternate}.sk-title{height:36px;width:61%;margin-bottom:17px}.sk-short{width:47%}.sk-tall{min-height:220px}
+/* The loading layout uses the same columns and content widths as the workspace. */
+.skeleton{display:none}
+.loading .skeleton{display:block;position:absolute;inset:96px 0 auto;z-index:1;pointer-events:none}
+.loading .app-content,.loading .footer{visibility:hidden}
+.sk-manager{display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;align-items:start}
+.sk-photo{display:none;max-width:676px;margin:6px auto 0}
+[data-first-view=photo] .sk-manager{display:none}
+[data-first-view=photo] .sk-photo{display:block}
+.sk-rail,.sk-card{border:1px solid var(--edge);background:var(--paper);min-width:0;padding:17px}
+.sk-rail{min-height:230px;background:var(--ink);border-color:var(--ink)}
+.sk-rail .sk-bar{background:#ffffff20}
+.sk-content{display:grid;gap:14px}
+.sk-project{min-height:196px;border-top:4px solid var(--orange);padding:24px}
+.sk-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:14px}
+.sk-tall{min-height:310px}
+.sk-side{display:grid;gap:13px;align-content:start}
+.sk-bar{height:12px;background:#eee7e2;border-radius:2px;margin:10px 0;animation:pulse 1.1s ease-in-out infinite alternate}
+.sk-title{height:42px;width:62%;margin-bottom:16px}
+.sk-short{width:42%}.sk-medium{width:69%}
+.sk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:12px;padding-top:10px;border-top:1px solid var(--edge)}
+.sk-feature{height:104px;background:var(--peach);border-left:3px solid var(--orange);margin-top:20px;padding:13px}
+.sk-feature .sk-bar{background:#efd5c9}
+.sk-row{padding:9px 0;border-bottom:1px solid var(--edge)}
+.sk-guest-card{margin-top:12px;min-height:235px}
+.ready .project,.ready .panel,.ready .aside,.ready .guest-card{animation:appear .24s ease-out both}
+.ready .panel,.ready .guest-card{animation-delay:.045s}
+.ready .aside{animation-delay:.085s}
+@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{from{opacity:1}to{opacity:.52}}
-@media(max-width:1050px){.wrap{width:calc(100% - 44px)}.layout,.skeleton{grid-template-columns:172px minmax(0,1fr);gap:14px}.canvas{grid-template-columns:minmax(0,1fr)}.aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.wrap{width:calc(100% - 28px)}.top .wrap{min-height:62px}.brand{gap:4px}.brand .seal{width:26px;height:29px}.brand .word{width:min(39vw,174px)}.top .btn{font-size:.77rem;padding-inline:7px;min-height:37px}.layout,.skeleton{grid-template-columns:1fr;gap:9px;margin-top:12px}.rail{position:static;padding:3px 4px;background:var(--paper);border:1px solid var(--edge);color:var(--ink)}.rail-top,.rail-footer,.nav small,.sk-rail{display:none}.nav{display:flex;gap:1px;overflow:auto}.nav button{color:var(--muted);white-space:nowrap;min-height:40px;padding:6px 8px;border-left:0;border-bottom:2px solid transparent;font-size:.82rem}.nav button[aria-selected=true]{background:var(--paper);color:var(--ink);border-bottom-color:var(--orange)}.nav button:hover{background:var(--sand)}.project{padding:14px 13px}.stats{margin-top:13px;padding-top:10px}.stat{padding-inline:7px}.stat span{font-size:.72rem}.canvas{margin-top:9px;gap:9px}.panel-head,.panel-body{padding:11px 12px}.panel-head h2{font-size:1rem}.panel-head .btn{font-size:.79rem;padding-inline:8px}.aside{grid-template-columns:1fr}.guest{margin-top:13px}.guest .project{padding:14px}.guest-actions .btn{flex:1}.table{font-size:.8rem}.table .icon-btn{font-size:.73rem}}
+.time-picker{border:0;padding:0;margin:0 0 15px;min-width:0}
+.time-picker legend{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.time-inputs{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);align-items:end;gap:8px}
+.time-inputs label{margin:0}.time-inputs>span{text-align:center;font-weight:700;line-height:46px;color:var(--muted)}
+.select-wrap{display:block;position:relative}
+.select-wrap::after{content:"";position:absolute;pointer-events:none;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);right:14px;top:17px;transform:rotate(45deg)}
+.time-inputs select{appearance:none;width:100%;height:46px;padding:7px 31px 7px 12px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;border-radius:0}
+.time-hint{margin-top:9px;color:var(--muted);font-size:.8rem;min-height:20px}
+.time-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.time-quick .btn{min-height:41px;padding:6px 11px}
+@media(max-width:1050px){
+ .wrap{width:calc(100% - 44px)}.layout,.sk-manager{grid-template-columns:172px minmax(0,1fr);gap:14px}
+ .canvas,.sk-grid{grid-template-columns:minmax(0,1fr)}.aside,.sk-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 28px)}.top .wrap{min-height:64px;gap:8px}
+ .brand{gap:4px}.brand .seal{width:25px;height:28px}.brand .word{width:min(36vw,166px)}
+ .top .btn{font-size:.78rem;padding-inline:8px;min-height:40px}
+ .layout,.sk-manager{grid-template-columns:1fr;gap:9px}.layout{margin-top:12px}.loading .skeleton{inset:76px 0 auto}
+ .rail,.sk-rail{position:static;padding:3px 4px;background:var(--paper);border:1px solid var(--edge);color:var(--ink);min-height:51px}
+ .sk-rail{display:flex;align-items:center;gap:15px;padding-inline:10px}.sk-rail .sk-bar{background:#eee7e2;width:22%}.sk-rail .sk-bar:last-child{width:30%}
+ .rail-top,.rail-footer,.nav small{display:none}.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+ .nav button{color:var(--muted);justify-content:center;text-align:center;min-height:43px;padding:7px 3px;border-left:0;border-bottom:2px solid transparent;font-size:.79rem;line-height:1.2}
+ .nav button[aria-selected=true]{background:var(--paper);color:var(--ink);border-bottom-color:var(--orange)}.nav button:hover{background:var(--sand)}
+ .project,.sk-project{padding:14px 13px}.sk-project{min-height:155px}.sk-title{height:31px;width:79%}
+ .stats,.sk-stats{margin-top:13px;padding-top:10px;gap:0}.stat{padding-inline:6px}.stat span{font-size:.72rem}.stat .stat-note{font-size:.69rem}.stat strong{font-size:.92rem}
+ .canvas,.sk-grid{margin-top:9px;gap:9px}.panel-head,.panel-body{padding:11px 12px}.panel-head h2{font-size:.99rem}.panel-head .btn{font-size:.78rem;padding-inline:8px;min-height:40px}
+ .aside,.sk-side{grid-template-columns:1fr}.feature{padding:11px}.feature-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.feature-actions .btn{padding-inline:6px;min-height:42px}
+ .task-row{gap:7px}.task-row input{width:20px;height:20px}.icon-btn{min-height:40px}
+ .guest{margin-top:12px}.guest .project{padding:14px}.guest .featured,.guest-details,.guest-actions{padding-inline:13px}.guest-actions .btn{flex:1;min-height:45px}
+ .sk-photo{margin:0 auto}.footer{margin-top:16px}
+}
+@media(max-width:460px){
+ .panel-head{flex-wrap:wrap}.feature-head{align-items:flex-start}.feature-head .times{margin-left:auto}
+ .table,.table tbody,.table tfoot{display:block}
+ .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;border-bottom:1px solid var(--edge);padding:8px 0}
+ .table td,.table td:not(:first-child){border:0;text-align:left;padding:3px 0;min-width:0}
+ .table td:first-child,.table td:last-child{grid-column:1/-1}
+ .table td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:.73rem;font-weight:400}
+ .table tfoot td:last-child:empty{display:none}
+ .table td:last-child .icon-btn{padding-left:0}.table tfoot tr{border:0}
+}
+@media(max-width:340px){.top .btn{font-size:.73rem}.stat strong{font-size:.81rem}.feature-actions .btn{font-size:.77rem}.time-quick .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
-document.documentElement.classList.add('loading');
-window.setTimeout(() => document.documentElement.classList.remove('loading'), 850);
+const bootRoot = document.documentElement;
+const mobileEntry = location.hash === '#photo' ||
+  location.hash !== '#manager' && new URLSearchParams(location.search).get('view') === 'photo';
+bootRoot.dataset.firstView = mobileEntry ? 'photo' : 'manager';
+const bootStarted = performance.now();
+bootRoot.classList.add('loading');
+function revealPage() {
+  if (!bootRoot.classList.contains('loading')) return;
+  bootRoot.classList.replace('loading', 'ready');
+  document.getElementById('app')?.removeAttribute('aria-busy');
+}
+const bootFallback = window.setTimeout(revealPage, 750);
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand"><img class="seal" alt="" src="data:image/svg+xml,%3Csvg%20width%3D%22345%22%20height%3D%22299%22%20viewBox%3D%220%200%20345%20299%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M14.0339%20259.627L39.7627%20233.898L76.0169%20246.763L108.763%20237.407L148.525%20215.186L175.424%20189.458L201.153%20122.797L231.559%2091.2203L271.322%2080.6949L304.068%2065.4915L321.61%2074.8474L311.085%2092.3898L279.508%20108.763L271.322%20154.373L251.441%20195.305L264.305%20223.373L301.729%20243.254L318.102%20265.475L270.153%20272.492L226.881%20257.288L180.102%20280.678L97.0678%20284.186L38.5932%20280.678L14.0339%20259.627Z%22%20fill%3D%22%23251A2C%22%2F%3E%0A%3Cpath%20d%3D%22M242.085%20112.271L256.119%20106.424L260.797%20112.271L243.254%20119.288L242.085%20112.271Z%22%20fill%3D%22%23FDFFFC%22%2F%3E%0A%3Cpath%20d%3D%22M304.068%2067.8305C318.923%2067.8305%20330.966%2055.7877%20330.966%2040.9322C330.966%2026.0767%20318.923%2014.0339%20304.068%2014.0339C289.212%2014.0339%20277.169%2026.0767%20277.169%2040.9322C277.169%2055.7877%20289.212%2067.8305%20304.068%2067.8305Z%22%20fill%3D%22%23FF4A1C%22%2F%3E%0A%3C%2Fsvg%3E%0A"><img class="word" alt="Организуйкин" src="data:image/svg+xml,%3Csvg%20width%3D%221068%22%20height%3D%22100%22%20viewBox%3D%220%200%201068%20100%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M30.688%208.512C47.712%208.512%2061.488%2028.112%2061.488%2052.304C61.488%2076.496%2047.712%2096.096%2030.688%2096.096C13.776%2096.096%201.38283e-05%2076.496%201.38283e-05%2052.304C1.38283e-05%2028.112%2013.776%208.512%2030.688%208.512ZM30.688%2064.4C42.224%2064.4%2051.632%2059.024%2051.632%2052.304C51.632%2045.696%2042.224%2040.32%2030.688%2040.32C19.152%2040.32%209.85601%2045.696%209.85601%2052.304C9.85601%2059.024%2019.152%2064.4%2030.688%2064.4ZM128.514%2044.128C128.514%2070.112%20108.69%2074.256%2083.7139%2074.48V96.096H67.9219V13.888H81.5859V13.664C107.458%2013.664%20128.514%2017.248%20128.514%2044.128ZM111.042%2032.928V29.904L83.7139%2023.296V50.4L111.042%2032.928ZM210.35%2013.44V38.304L148.974%2024.192L162.862%2094.976L134.75%2096.096L141.806%2013.44H210.35ZM297.2%2096.096L292.16%2071.344H253.072L245.12%2096.096H216.672L243.552%2012.544H272V12.656H280.4V12.544H293.84L310.64%2096.096H297.2ZM257.328%2057.904H289.472L285.888%2039.76L263.264%2039.648L257.328%2057.904ZM386.294%2011.088H397.606V92.736L386.294%2096.096V71.456H326.822V96.096H317.078V12.88L326.822%2011.088V36.624H386.294V11.088ZM491.394%2013.888H507.298V96.096H491.394V51.408L419.042%2095.984V96.096H403.922V13.888H419.042V59.136L491.394%2014.336V13.888ZM581.83%2055.552C585.75%2064.96%20584.854%2074.144%20579.142%2081.424C571.638%2091.168%20556.854%2096.096%20536.47%2096.096C528.854%2096.096%20521.238%2095.536%20513.734%2094.416L516.758%2073.136C546.326%2077.392%20559.43%2071.792%20562.118%2068.32C562.566%2067.76%20563.238%2066.752%20562.006%2063.84C560.326%2059.696%20544.534%2058.688%20527.51%2063.728L521.462%2043.008C530.534%2040.32%20540.054%2038.864%20549.574%2038.752C557.414%2037.632%20564.694%2035.728%20568.054%2032.48C569.51%2031.136%20570.294%2029.12%20569.958%2027.216C569.734%2025.648%20568.726%2024.192%20567.27%2023.408C558.198%2018.032%20531.878%2022.064%20517.43%2025.872L514.182%2015.792C518.55%2014.672%20557.19%204.816%20573.654%2014.672C577.91%2017.024%20580.71%2021.168%20581.382%2025.984C582.166%2031.136%20580.262%2036.176%20576.454%2039.648C574.886%2041.104%20573.094%2042.448%20571.078%2043.456C576.006%2046.144%20579.814%2050.4%20581.83%2055.552ZM669.352%208.848L686.6%2024.304L618.728%2099.568L601.592%2084.112L625.672%2057.344L581.656%2020.608L590.056%2010.528L634.52%2047.488L669.352%208.848ZM783.835%2095.536L757.291%2094.976L757.739%2055.552L692.891%2096.096V15.344L706.443%2013.664V48.384L783.835%2012.992V95.536ZM740.715%2024.304H730.747L724.699%204.368L751.915%203.8147e-06L740.715%2024.304ZM871.325%2033.488L835.485%2060.368L869.533%2084L859.677%2096.096L807.261%2062.384L807.373%2094.416H790.125V10.304L807.037%2010.976L807.149%2039.648L846.685%207.728L871.325%2033.488ZM965.097%2013.888H981.001V96.096H965.097V51.408L892.745%2095.984V96.096H877.625V13.888H892.745V59.136L965.097%2014.336V13.888ZM1056.65%2011.088H1067.97V92.736L1056.65%2096.096V71.456H997.182V96.096H987.438V12.88L997.182%2011.088V36.624H1056.65V11.088Z%22%20fill%3D%22%23FF4A1C%22%2F%3E%0A%3C%2Fsvg%3E%0A"></div><button type="button" class="btn" id="switch">ТЗ фотографа</button></div></header>
-<div class="wrap skeleton" aria-hidden="true"><div class="sk-rail"><div class="sk-bar sk-short"></div><div class="sk-bar"></div><div class="sk-bar"></div></div><div class="sk-content"><div class="sk-card"><div class="sk-bar sk-title"></div><div class="sk-bar sk-short"></div></div><div class="sk-grid"><div class="sk-card sk-tall"><div class="sk-bar sk-short"></div><div class="sk-bar"></div><div class="sk-bar"></div></div><div class="sk-card sk-tall"><div class="sk-bar sk-short"></div><div class="sk-bar"></div></div></div></div></div>
+<header class="top"><div class="wrap"><a class="brand" href="./" aria-label="Организуйкин — главная"><img class="seal" alt="" src="data:image/svg+xml,%3Csvg%20width%3D%22345%22%20height%3D%22299%22%20viewBox%3D%220%200%20345%20299%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M14.0339%20259.627L39.7627%20233.898L76.0169%20246.763L108.763%20237.407L148.525%20215.186L175.424%20189.458L201.153%20122.797L231.559%2091.2203L271.322%2080.6949L304.068%2065.4915L321.61%2074.8474L311.085%2092.3898L279.508%20108.763L271.322%20154.373L251.441%20195.305L264.305%20223.373L301.729%20243.254L318.102%20265.475L270.153%20272.492L226.881%20257.288L180.102%20280.678L97.0678%20284.186L38.5932%20280.678L14.0339%20259.627Z%22%20fill%3D%22%23251A2C%22%2F%3E%0A%3Cpath%20d%3D%22M242.085%20112.271L256.119%20106.424L260.797%20112.271L243.254%20119.288L242.085%20112.271Z%22%20fill%3D%22%23FDFFFC%22%2F%3E%0A%3Cpath%20d%3D%22M304.068%2067.8305C318.923%2067.8305%20330.966%2055.7877%20330.966%2040.9322C330.966%2026.0767%20318.923%2014.0339%20304.068%2014.0339C289.212%2014.0339%20277.169%2026.0767%20277.169%2040.9322C277.169%2055.7877%20289.212%2067.8305%20304.068%2067.8305Z%22%20fill%3D%22%23FF4A1C%22%2F%3E%0A%3C%2Fsvg%3E%0A"><img class="word" alt="Организуйкин" src="data:image/svg+xml,%3Csvg%20width%3D%221068%22%20height%3D%22100%22%20viewBox%3D%220%200%201068%20100%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M30.688%208.512C47.712%208.512%2061.488%2028.112%2061.488%2052.304C61.488%2076.496%2047.712%2096.096%2030.688%2096.096C13.776%2096.096%201.38283e-05%2076.496%201.38283e-05%2052.304C1.38283e-05%2028.112%2013.776%208.512%2030.688%208.512ZM30.688%2064.4C42.224%2064.4%2051.632%2059.024%2051.632%2052.304C51.632%2045.696%2042.224%2040.32%2030.688%2040.32C19.152%2040.32%209.85601%2045.696%209.85601%2052.304C9.85601%2059.024%2019.152%2064.4%2030.688%2064.4ZM128.514%2044.128C128.514%2070.112%20108.69%2074.256%2083.7139%2074.48V96.096H67.9219V13.888H81.5859V13.664C107.458%2013.664%20128.514%2017.248%20128.514%2044.128ZM111.042%2032.928V29.904L83.7139%2023.296V50.4L111.042%2032.928ZM210.35%2013.44V38.304L148.974%2024.192L162.862%2094.976L134.75%2096.096L141.806%2013.44H210.35ZM297.2%2096.096L292.16%2071.344H253.072L245.12%2096.096H216.672L243.552%2012.544H272V12.656H280.4V12.544H293.84L310.64%2096.096H297.2ZM257.328%2057.904H289.472L285.888%2039.76L263.264%2039.648L257.328%2057.904ZM386.294%2011.088H397.606V92.736L386.294%2096.096V71.456H326.822V96.096H317.078V12.88L326.822%2011.088V36.624H386.294V11.088ZM491.394%2013.888H507.298V96.096H491.394V51.408L419.042%2095.984V96.096H403.922V13.888H419.042V59.136L491.394%2014.336V13.888ZM581.83%2055.552C585.75%2064.96%20584.854%2074.144%20579.142%2081.424C571.638%2091.168%20556.854%2096.096%20536.47%2096.096C528.854%2096.096%20521.238%2095.536%20513.734%2094.416L516.758%2073.136C546.326%2077.392%20559.43%2071.792%20562.118%2068.32C562.566%2067.76%20563.238%2066.752%20562.006%2063.84C560.326%2059.696%20544.534%2058.688%20527.51%2063.728L521.462%2043.008C530.534%2040.32%20540.054%2038.864%20549.574%2038.752C557.414%2037.632%20564.694%2035.728%20568.054%2032.48C569.51%2031.136%20570.294%2029.12%20569.958%2027.216C569.734%2025.648%20568.726%2024.192%20567.27%2023.408C558.198%2018.032%20531.878%2022.064%20517.43%2025.872L514.182%2015.792C518.55%2014.672%20557.19%204.816%20573.654%2014.672C577.91%2017.024%20580.71%2021.168%20581.382%2025.984C582.166%2031.136%20580.262%2036.176%20576.454%2039.648C574.886%2041.104%20573.094%2042.448%20571.078%2043.456C576.006%2046.144%20579.814%2050.4%20581.83%2055.552ZM669.352%208.848L686.6%2024.304L618.728%2099.568L601.592%2084.112L625.672%2057.344L581.656%2020.608L590.056%2010.528L634.52%2047.488L669.352%208.848ZM783.835%2095.536L757.291%2094.976L757.739%2055.552L692.891%2096.096V15.344L706.443%2013.664V48.384L783.835%2012.992V95.536ZM740.715%2024.304H730.747L724.699%204.368L751.915%203.8147e-06L740.715%2024.304ZM871.325%2033.488L835.485%2060.368L869.533%2084L859.677%2096.096L807.261%2062.384L807.373%2094.416H790.125V10.304L807.037%2010.976L807.149%2039.648L846.685%207.728L871.325%2033.488ZM965.097%2013.888H981.001V96.096H965.097V51.408L892.745%2095.984V96.096H877.625V13.888H892.745V59.136L965.097%2014.336V13.888ZM1056.65%2011.088H1067.97V92.736L1056.65%2096.096V71.456H997.182V96.096H987.438V12.88L997.182%2011.088V36.624H1056.65V11.088Z%22%20fill%3D%22%23FF4A1C%22%2F%3E%0A%3C%2Fsvg%3E%0A"></a><button type="button" class="btn" id="switch">ТЗ фотографа</button></div></header>
+<div class="wrap skeleton" aria-hidden="true">
+  <div class="sk-manager">
+    <div class="sk-rail"><div class="sk-bar sk-short"></div><div class="sk-bar"></div><div class="sk-bar sk-medium"></div></div>
+    <div class="sk-content">
+      <div class="sk-card sk-project"><div class="sk-bar sk-short"></div><div class="sk-bar sk-title"></div><div class="sk-bar sk-short"></div><div class="sk-stats"><div class="sk-bar"></div><div class="sk-bar"></div><div class="sk-bar"></div></div></div>
+      <div class="sk-grid">
+        <div class="sk-card sk-tall"><div class="sk-bar sk-short"></div><div class="sk-feature"><div class="sk-bar sk-medium"></div><div class="sk-bar sk-short"></div></div><div class="sk-row"><div class="sk-bar"></div></div><div class="sk-row"><div class="sk-bar sk-medium"></div></div></div>
+        <div class="sk-side"><div class="sk-card"><div class="sk-bar sk-short"></div><div class="sk-row"><div class="sk-bar"></div></div><div class="sk-row"><div class="sk-bar sk-medium"></div></div></div><div class="sk-card"><div class="sk-bar sk-short"></div><div class="sk-bar"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sk-photo"><div class="sk-card sk-project"><div class="sk-bar sk-short"></div><div class="sk-bar sk-title"></div><div class="sk-bar sk-medium"></div></div><div class="sk-card sk-guest-card"><div class="sk-feature"><div class="sk-bar sk-short"></div><div class="sk-bar sk-medium"></div></div><div class="sk-row"><div class="sk-bar"></div></div><div class="sk-row"><div class="sk-bar sk-medium"></div></div></div></div>
+</div>
 <main class="wrap app-content" id="app">
 <section id="manager" class="layout">
   <aside class="rail"><div class="rail-top"><small>Мероприятие</small><strong>Презентация бренда</strong></div><div class="nav" role="tablist" aria-label="Разделы мероприятия">
     <button id="nav-tasks" role="tab" aria-controls="workspace" aria-selected="true" data-tab="tasks">Задачи <small id="nav-progress"></small></button>
     <button id="nav-budget" role="tab" aria-controls="workspace" aria-selected="false" tabindex="-1" data-tab="budget">Смета</button>
-    <button id="nav-agenda" role="tab" aria-controls="workspace" aria-selected="false" tabindex="-1" data-tab="agenda">Сценарий дня</button>
+    <button id="nav-agenda" role="tab" aria-controls="workspace" aria-selected="false" tabindex="-1" data-tab="agenda">Сценарий</button>
   </div><p class="rail-footer">Демо для event-команды</p></aside>
   <div>
     <header class="project"><p class="kicker">Рабочее пространство</p><h1>Презентация бренда</h1><p class="meta">15 декабря · 18:00 · Москва</p><div class="stats" id="stats"></div></header>
@@ -180,7 +271,6 @@ window.setTimeout(() => document.documentElement.classList.remove('loading'), 85
 <script>
 const $ = (s) => document.querySelector(s);
 const cash = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
-const digits = new Intl.NumberFormat('ru-RU');
 const stamp = new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'});
 const key = 'organizuykin-workspace-v3';
 const makeId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -234,8 +324,8 @@ function tasksPanel() {
 }
 function budgetPanel() {
  const totals=sums();
- const row=(x)=>'<tr><td>'+e(x.title)+'</td><td>'+cash.format(x.plan)+'</td><td>'+cash.format(x.paid)+'</td><td><button class="icon-btn" type="button" data-action="expense" data-id="'+e(x.id)+'" aria-label="Изменить расход: '+e(x.title)+'">Изменить</button></td></tr>';
- const table='<table class="table"><thead><tr><th>Статья</th><th>План</th><th>Оплачено</th><th><span class="sr">Действия</span></th></tr></thead><tbody>'+data.expenses.map(row).join('')+'</tbody><tfoot><tr><td>Итого</td><td>'+cash.format(totals.plan)+'</td><td>'+cash.format(totals.paid)+'</td><td></td></tr></tfoot></table>';
+ const row=(x)=>'<tr><td>'+e(x.title)+'</td><td data-label="План">'+cash.format(x.plan)+'</td><td data-label="Оплачено">'+cash.format(x.paid)+'</td><td><button class="icon-btn" type="button" data-action="expense" data-id="'+e(x.id)+'" aria-label="Изменить расход: '+e(x.title)+'">Изменить</button></td></tr>';
+ const table='<table class="table"><thead><tr><th>Статья</th><th>План</th><th>Оплачено</th><th><span class="sr">Действия</span></th></tr></thead><tbody>'+data.expenses.map(row).join('')+'</tbody><tfoot><tr><td>Итого</td><td data-label="План">'+cash.format(totals.plan)+'</td><td data-label="Оплачено">'+cash.format(totals.paid)+'</td><td></td></tr></tfoot></table>';
  return panel('Смета мероприятия',button('Добавить расход','expense','primary'),data.expenses.length?table:empty('Добавь первую статью расходов'));
 }
 function timeline(editable=false) {
@@ -257,10 +347,10 @@ function render() {
  const count=doneCount(), total=sums();
  $('#nav-progress').textContent=count+'/'+data.tasks.length;
  $('#stats').innerHTML=[
-  ['Команда','Готово '+count+' из '+data.tasks.length],
-  ['Оплачено',cash.format(total.paid)+' из '+cash.format(total.plan)],
-  ['Фотограф',data.photo.time+' · '+(data.photo.confirmed?'подтвердил':'ждём ответ')]
- ].map(([label,value])=>'<div class="stat"><span>'+label+'</span><strong>'+e(value)+'</strong></div>').join('');
+  ['Готовые задачи',count+' из '+data.tasks.length,''],
+  ['Оплачено',cash.format(total.paid),'из '+cash.format(total.plan)],
+  ['Фотограф',data.photo.time,data.photo.confirmed?'Подтвердил':'Ждём ответ']
+ ].map(([label,value,note])=>'<div class="stat"><span>'+label+'</span><strong>'+e(value)+'</strong>'+(note?'<span class="stat-note">'+e(note)+'</span>':'')+'</div>').join('');
  $('#main-panel').innerHTML={tasks:tasksPanel,budget:budgetPanel,agenda:agendaPanel}[tab]();
  if(tab==='agenda'){
   const ratio=total.plan?Math.min(100,total.paid/total.plan*100):0;
@@ -279,17 +369,46 @@ function field(label,name,value='',options={}) {
  const range=type==='number'?' min="0" max="10000000" step="1"':'';
  return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+e(value)+'" maxlength="90"'+range+(options.optional?'':' required')+'></label>';
 }
+const pad = (n) => String(n).padStart(2,'0');
+function timePicker(label,name,value='',{optional=false,quick=false}={}) {
+ const [hour='',minute='']=value.split(':');
+ const options=(max,selected,emptyLabel)=>'<option value="">'+emptyLabel+'</option>'+
+   Array.from({length:max},(_,i)=>'<option value="'+pad(i)+'"'+(selected===pad(i)?' selected':'')+'>'+pad(i)+'</option>').join('');
+ const input=(part,title,selected,max)=>'<label>'+title+'<span class="select-wrap"><select name="'+name+'-'+part+'"'+(optional?'':' required')+'>'+options(max,selected,'—')+'</select></span></label>';
+ return '<fieldset class="time-picker"><legend>'+label+(optional?' <span class="tiny">по желанию</span>':'')+'</legend>'+
+   '<div class="time-inputs">'+input('hour','Часы',hour,24)+'<span aria-hidden="true">:</span>'+input('minute','Минуты',minute,60)+'</div>'+
+   (quick?'<div class="time-quick"><button type="button" class="btn" data-shift="-15">−15 мин</button><button type="button" class="btn" data-shift="15">+15 мин</button><button type="button" class="btn" data-shift="30">+30 мин</button></div><p class="time-hint" id="time-hint" aria-live="polite"></p>':'')+'</fieldset>';
+}
+function readTime(form,name){
+ const h=String(form.get(name+'-hour')??''),m=String(form.get(name+'-minute')??'');
+ if(!h&&!m)return '';
+ if(!/^([01][0-9]|2[0-3])$/.test(h)||!/^[0-5][0-9]$/.test(m))return null;
+ return h+':'+m;
+}
+function updateTimeHint(){
+ const note=$('#time-hint');
+ if(!note)return;
+ const time=readTime(new FormData($('#form')),'time');
+ note.textContent=time&&time!==data.photo.time?'Новое время: '+time+' · фотографу нужно подтвердить его заново':'Текущее время: '+data.photo.time;
+}
+function shiftEditorTime(minutes){
+ const h=$('#fields select[name="time-hour"]'),m=$('#fields select[name="time-minute"]');
+ if(!h||!m)return;
+ const [hour,minute]=(readTime(new FormData($('#form')),'time')||data.photo.time).split(':').map(Number);
+ const next=(hour*60+minute+minutes+1440)%1440;
+ h.value=pad(Math.floor(next/60));m.value=pad(next%60);updateTimeHint();
+}
 function openEditor(mode,id,element){
  const x=mode==='photo-edit'?data.photo:({task:data.tasks,expense:data.expenses,agenda:data.agenda}[mode]||[]).find(i=>i.id===id);
  const types={
-  'photo-edit': ['Изменить ТЗ фотографа',()=>field('Время приезда','time',x.time,{type:'time'})+field('Место встречи','location',x.location)+'<label>Что снять<textarea name="brief" maxlength="280" required>'+e(x.brief)+'</textarea></label>'],
-  task: [x?'Изменить задачу':'Добавить задачу',()=>field('Что сделать','title',x?.title)+field('Ответственный','owner',x?.owner,{optional:true})+field('Срок','due',x?.due,{type:'time',optional:true})],
+  'photo-edit': ['Изменить ТЗ фотографа',()=>timePicker('Время приезда','time',x.time,{quick:true})+field('Место встречи','location',x.location)+'<label>Что снять<textarea name="brief" maxlength="280" required>'+e(x.brief)+'</textarea></label>'],
+  task: [x?'Изменить задачу':'Добавить задачу',()=>field('Что сделать','title',x?.title)+field('Ответственный','owner',x?.owner,{optional:true})+timePicker('Срок','due',x?.due,{optional:true})],
   expense: [x?'Изменить расход':'Добавить расход',()=>field('Статья сметы','title',x?.title)+field('План, ₽','plan',x?.plan,{type:'number'})+field('Оплачено, ₽','paid',x?.paid??0,{type:'number'})],
-  agenda: [x?'Изменить пункт':'Добавить пункт сценария',()=>field('Что происходит','title',x?.title)+field('Время','time',x?.time,{type:'time'})]
+  agenda: [x?'Изменить пункт':'Добавить пункт сценария',()=>field('Что происходит','title',x?.title)+timePicker('Время','time',x?.time)]
  };
  editor={mode,x}; trigger=element;
  const [title,content]=types[mode];
- $('#dialog-title').textContent=title; $('#fields').innerHTML=content(); $('#form-error').hidden=true; $('#editor').showModal();
+ $('#dialog-title').textContent=title; $('#fields').innerHTML=content(); $('#form-error').hidden=true; updateTimeHint(); $('#editor').showModal();
 }
 function saveEditor(event) {
  event.preventDefault();
@@ -297,7 +416,8 @@ function saveEditor(event) {
  const {mode,x}=editor;
  let message;
  if(mode==='photo-edit'){
-  const next={time:get('time'),location:get('location'),brief:get('brief')};
+  const next={time:readTime(form,'time'),location:get('location'),brief:get('brief')};
+  if(!next.time)return formError('Выбери часы и минуты');
   if(!next.location||!next.brief)return formError('Заполни место встречи и описание съёмки');
   const moved=next.time!==data.photo.time;
   if(moved||next.location!==data.photo.location||next.brief!==data.photo.brief){
@@ -308,8 +428,15 @@ function saveEditor(event) {
   if(!get('title'))return formError('Добавь название');
   const collection={task:data.tasks,expense:data.expenses,agenda:data.agenda}[mode];
   const next={id:x?.id||makeId(),title:get('title')};
-  if(mode==='task')Object.assign(next,{owner:get('owner'),due:get('due'),done:x?.done||false});
-  if(mode==='agenda')next.time=get('time');
+  if(mode==='task'){
+   const due=readTime(form,'due');
+   if(due===null)return formError('Укажи часы и минуты срока или оставь оба поля пустыми');
+   Object.assign(next,{owner:get('owner'),due,done:x?.done||false});
+  }
+  if(mode==='agenda'){
+   next.time=readTime(form,'time');
+   if(!next.time)return formError('Выбери часы и минуты');
+  }
   if(mode==='expense'){
    next.plan=Number(get('plan'));next.paid=Number(get('paid'));
    if(next.paid>next.plan)return formError('Оплата не может быть больше суммы в плане');
@@ -327,12 +454,14 @@ $('#editor').addEventListener('close',()=>{
  $('#main-panel [data-action]')?.focus();
 });
 $('#cancel').addEventListener('click',()=>$('#editor').close());
+$('#fields').addEventListener('change',updateTimeHint);
 $('#switch').addEventListener('click',()=>setView(view==='manager'?'photo':'manager'));
 $('#reset').addEventListener('click',()=>{data=initial();tab='tasks';filter='all';commit('Демо сброшено');});
 document.addEventListener('click',event=>{
  const target=event.target.closest('button');
  if(!target)return;
- const {action,id,go,tab:next,filter:nextFilter}=target.dataset;
+ const {action,id,go,tab:next,filter:nextFilter,shift}=target.dataset;
+ if(shift!==undefined)shiftEditorTime(Number(shift));
  if(go||next)selectTab(go||next,Boolean(go));
  if(nextFilter){filter=nextFilter;render();document.querySelector('[data-filter="'+nextFilter+'"]')?.focus();}
  if(action==='guest'||action==='manager')setView(action==='guest'?'photo':'manager');
@@ -355,11 +484,16 @@ $('.nav').addEventListener('keydown',event=>{
 });
 window.addEventListener('hashchange',()=>{view=viewFromURL();render();});
 window.addEventListener('storage',event=>{if(event.key===key){data=read();render();}});
+$('#app').setAttribute('aria-busy','true');
 render();
-requestAnimationFrame(()=>{
- const finish=()=>document.documentElement.classList.remove('loading');
- if(document.fonts)Promise.all([document.fonts.load('400 16px Manrope','Съёмка'),document.fonts.load('700 16px Manrope','Съёмка')]).then(finish,finish);
- else finish();
+const fontsReady = document.fonts ? Promise.all([
+ document.fonts.load('400 16px Manrope','Съёмка'),
+ document.fonts.load('700 16px Manrope','Съёмка')
+]).catch(()=>{}) : Promise.resolve();
+const minReveal = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 210;
+fontsReady.then(()=>{
+ const remaining=Math.max(0,minReveal-(performance.now()-bootStarted));
+ window.setTimeout(()=>{clearTimeout(bootFallback);requestAnimationFrame(revealPage);},remaining);
 });
 </script>
 </body>
